@@ -1060,6 +1060,151 @@
     "readme_url": "/pad_dataset_registry/datasets/FHI360_Subset_PADFusion_v3.0/readme"
   },
   {
+    "name": "FHI360_Subset_PADFusion_v4.0",
+    "description": "Expanded-card successor to FHI360_Subset_PADFusion_v3.0 (the model_fusion drop9 set). 2326 PAD card images of 393 physical cards covering four antibiotic APIs (Amoxicillin, Ciprofloxacin, Doxycycline, Isoniazid) at eleven concentration levels (0 to 100 percent in steps of 10) plus a Cellulose zero-API control. Card-grouped two-way dev/test split (1851/475 images, 312/81 cards). One entry for both drug identification (sample_name) and concentration (quantity).",
+    "recordCount": 2326,
+    "fileCount": 2,
+    "version": "v4.0",
+    "datePublished": "2026-12-05T14:06:43Z",
+    "distribution": [
+      {
+        "@type": [
+          "cr:FileObject",
+          "schema:MediaObject",
+          "schema:DataDownload"
+        ],
+        "@id": "datasets/FHI360_Subset_PADFusion_v4.0/metadata_dev.csv",
+        "name": "metadata_dev.csv",
+        "description": "Train dataset for FHI360_Subset_PADFusion_v4.0",
+        "contentUrl": "https://github.com/PaperAnalyticalDeviceND/pad_dataset_registry/raw/main/datasets/FHI360_Subset_PADFusion_v4.0/metadata_dev.csv",
+        "encodingFormat": "text/csv",
+        "sha256": "2cd9a121f01398c44741ca80a56696a346b11b22ded5a61708bc5714b1c186f4",
+        "dateModified": "2026-12-05T14:06:43Z",
+        "contentSize": "401949 bytes",
+        "inLanguage": "en"
+      },
+      {
+        "@type": [
+          "cr:FileObject",
+          "schema:MediaObject",
+          "schema:DataDownload"
+        ],
+        "@id": "datasets/FHI360_Subset_PADFusion_v4.0/metadata_test.csv",
+        "name": "metadata_test.csv",
+        "description": "Test dataset for FHI360_Subset_PADFusion_v4.0",
+        "contentUrl": "https://github.com/PaperAnalyticalDeviceND/pad_dataset_registry/raw/main/datasets/FHI360_Subset_PADFusion_v4.0/metadata_test.csv",
+        "encodingFormat": "text/csv",
+        "sha256": "6264422405713b0eaef6f940c8caad452fdf637601c756811f6410075f8cefca",
+        "dateModified": "2026-12-05T14:06:43Z",
+        "contentSize": "103279 bytes",
+        "inLanguage": "en"
+      }
+    ],
+    "datasetSchema": {
+      "@type": "cr:TableSchema",
+      "columns": [
+        {
+          "@type": "xsd:integer",
+          "name": "id",
+          "description": "Column: id",
+          "dataType": "integer"
+        },
+        {
+          "@type": "xsd:integer",
+          "name": "sample_id",
+          "description": "Column: sample_id",
+          "dataType": "integer"
+        },
+        {
+          "@type": "xsd:string",
+          "name": "sample_name",
+          "description": "Column: sample_name",
+          "dataType": "string"
+        },
+        {
+          "@type": "xsd:integer",
+          "name": "quantity",
+          "description": "Column: quantity",
+          "dataType": "integer"
+        },
+        {
+          "@type": "xsd:string",
+          "name": "camera_type_1",
+          "description": "Column: camera_type_1",
+          "dataType": "string"
+        },
+        {
+          "@type": "xsd:string",
+          "name": "url",
+          "description": "Column: url",
+          "dataType": "string"
+        },
+        {
+          "@type": "xsd:string",
+          "name": "hashlib_md5",
+          "description": "Column: hashlib_md5",
+          "dataType": "string"
+        },
+        {
+          "@type": "xsd:string",
+          "name": "image_name",
+          "description": "Column: image_name",
+          "dataType": "string"
+        },
+        {
+          "@type": "xsd:string",
+          "name": "card_set",
+          "description": "Column: card_set",
+          "dataType": "string"
+        },
+        {
+          "@type": "xsd:string",
+          "name": "upstream_sample_name",
+          "description": "Column: upstream_sample_name",
+          "dataType": "string"
+        },
+        {
+          "@type": "xsd:integer",
+          "name": "upstream_quantity",
+          "description": "Column: upstream_quantity",
+          "dataType": "integer"
+        }
+      ]
+    },
+    "dataSplits": [
+      {
+        "@type": "cr:DataSplit",
+        "name": "train",
+        "description": "Training data split",
+        "recordCount": 1851,
+        "splits": [
+          {
+            "@type": "schema:PropertyValue",
+            "propertyID": "train",
+            "value": "train"
+          }
+        ]
+      },
+      {
+        "@type": "cr:DataSplit",
+        "name": "test",
+        "description": "Test data split",
+        "recordCount": 475,
+        "splits": [
+          {
+            "@type": "schema:PropertyValue",
+            "propertyID": "test",
+            "value": "test"
+          }
+        ]
+      }
+    ],
+    "url": "/pad_dataset_registry/datasets/FHI360_Subset_PADFusion_v4.0",
+    "apiUrl": "/pad_dataset_registry/api/datasets/FHI360_Subset_PADFusion_v4.0.json",
+    "has_readme": true,
+    "readme_url": "/pad_dataset_registry/datasets/FHI360_Subset_PADFusion_v4.0/readme"
+  },
+  {
     "name": "Lieberman-Lab_ChemoPADNNtraining2024_Partial-Drug-Set_v1.0",
     "description": "The ChemoPADNNtraining2024 Dataset is a curated collection of Paper Analytical Device (PAD) images used for chemotherapy drug identification and analysis.",
     "recordCount": 3609,
