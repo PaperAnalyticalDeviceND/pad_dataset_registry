@@ -1061,11 +1061,11 @@
   },
   {
     "name": "FHI360_Subset_PADFusion_v4.0",
-    "description": "Expanded-card successor to FHI360_Subset_PADFusion_v3.0 (the model_fusion drop9 set). 2326 PAD card images of 393 physical cards covering four antibiotic APIs (Amoxicillin, Ciprofloxacin, Doxycycline, Isoniazid) at eleven concentration levels (0 to 100 percent in steps of 10) plus a Cellulose zero-API control. Card-grouped two-way dev/test split (1851/475 images, 312/81 cards). One entry for both drug identification (sample_name) and concentration (quantity).",
+    "description": "Expanded-card successor to FHI360_Subset_PADFusion_v3.0 (the model_fusion drop9 set). 2326 PAD card images of 393 physical cards covering four antibiotic APIs (Amoxicillin, Ciprofloxacin, Doxycycline, Isoniazid) at eleven concentration levels (0 to 100 percent in steps of 10) plus a lactose zero-API control. Card-grouped two-way dev/test split (1851/475 images, 312/81 cards). One entry for both drug identification (sample_name) and concentration (quantity).",
     "recordCount": 2326,
     "fileCount": 2,
     "version": "v4.0",
-    "datePublished": "2026-12-05T14:06:43Z",
+    "datePublished": "2026-12-05T18:15:10Z",
     "distribution": [
       {
         "@type": [
@@ -1078,9 +1078,9 @@
         "description": "Train dataset for FHI360_Subset_PADFusion_v4.0",
         "contentUrl": "https://github.com/PaperAnalyticalDeviceND/pad_dataset_registry/raw/main/datasets/FHI360_Subset_PADFusion_v4.0/metadata_dev.csv",
         "encodingFormat": "text/csv",
-        "sha256": "2cd9a121f01398c44741ca80a56696a346b11b22ded5a61708bc5714b1c186f4",
-        "dateModified": "2026-12-05T14:06:43Z",
-        "contentSize": "401949 bytes",
+        "sha256": "37190ac0c14b68de29da2773c71b8d0e318a46875fe95814b8ebd14051a794b3",
+        "dateModified": "2026-12-05T18:15:10Z",
+        "contentSize": "401865 bytes",
         "inLanguage": "en"
       },
       {
@@ -1094,9 +1094,9 @@
         "description": "Test dataset for FHI360_Subset_PADFusion_v4.0",
         "contentUrl": "https://github.com/PaperAnalyticalDeviceND/pad_dataset_registry/raw/main/datasets/FHI360_Subset_PADFusion_v4.0/metadata_test.csv",
         "encodingFormat": "text/csv",
-        "sha256": "6264422405713b0eaef6f940c8caad452fdf637601c756811f6410075f8cefca",
-        "dateModified": "2026-12-05T14:06:43Z",
-        "contentSize": "103279 bytes",
+        "sha256": "f689e26e8bc2e806d16e41959ecbd71f91330ea6d65074042ed6ff0e52ab4aa7",
+        "dateModified": "2026-12-05T18:15:10Z",
+        "contentSize": "103255 bytes",
         "inLanguage": "en"
       }
     ],

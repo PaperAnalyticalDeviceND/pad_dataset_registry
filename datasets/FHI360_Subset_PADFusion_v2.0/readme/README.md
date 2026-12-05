@@ -1,5 +1,7 @@
 # `FHI360_Subset_PADFusion` Dataset
 
+> **Correction (2026-12-05).** The class labelled `cellulose` in this entry is **lactose**. The 0% control cards (27 images, 5 cards) are pure lactose, which is also the diluent of every mixture. The label in the metadata files of this version is left as published; `FHI360_Subset_PADFusion_v4.0` carries the same images under the correct name `lactose`.
+
 A 503-image subset of the FHI360 2020-2022 PAD card corpus, frozen with a fixed 60/25/15 training / test / categorize split, used as the CNN training data for the [`PaperAnalyticalDeviceND/model_fusion`](https://github.com/PaperAnalyticalDeviceND/model_fusion) PAD + NIR multimodal fusion project. The "categorize" split is the held-out evaluation set that the fusion pipeline consumes after CNN training.
 
 ## Description
