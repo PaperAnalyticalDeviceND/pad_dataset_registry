@@ -1,6 +1,6 @@
 # `FHI360_Subset_PADFusion_v4.0` Dataset
 
-The expanded-card successor to `FHI360_Subset_PADFusion_v3.0`: 2326 PAD card images of 393 physical cards, four antibiotic APIs at eleven concentration levels (0 to 100% in steps of 10) plus a Cellulose 0% control, with a fixed card-grouped two-way split. It is the training and test set of the current drug-identification and concentration CNNs of the [`PaperAnalyticalDeviceND/model_fusion`](https://github.com/PaperAnalyticalDeviceND/model_fusion) project, where it is called the "drop9" set.
+The expanded-card successor to `FHI360_Subset_PADFusion_v3.0`: 2326 PAD card images of 393 physical cards, four antibiotic APIs at eleven concentration levels (0 to 100% in steps of 10) plus a lactose 0% control, with a fixed card-grouped two-way split. It is the training and test set of the current drug-identification and concentration CNNs of the [`PaperAnalyticalDeviceND/model_fusion`](https://github.com/PaperAnalyticalDeviceND/model_fusion) project, where it is called the "drop9" set.
 
 One entry serves both tasks: `sample_name` is the drug-identification label and `quantity` is the concentration label.
 
@@ -20,10 +20,10 @@ Every image of a card is in exactly one split (393 cards, none in both). There i
 | class | #dev | #test | #total |
 |---|---:|---:|---:|
 | amoxicillin | 441 | 114 | 555 |
-| cellulose | 21 | 6 | 27 |
 | ciprofloxacin | 451 | 121 | 572 |
 | doxycycline | 464 | 120 | 584 |
 | isoniazid | 474 | 114 | 588 |
+| lactose | 21 | 6 | 27 |
 | #total | 1851 | 475 | 2326 |
 
 #### Concentration levels
@@ -42,7 +42,7 @@ Every image of a card is in exactly one split (393 cards, none in both). There i
 | 90 | 176 | 47 | 30 | 8 |
 | 100 | 181 | 47 | 30 | 8 |
 
-Cellulose is the only 0% class and is small by design: it is the zero-API control. Each card carries one drug at one level.
+`lactose` is the only 0% class and is small by design: it is the zero-API control. Lactose is also the diluent of every mixture, so a card at N% is N% drug and the rest lactose. Each card carries one drug at one level.
 
 #### Dataset visualizations
 
@@ -62,7 +62,7 @@ Cameras: `Google Pixel 3a` 1174, `iPad` 1152 images. Each card has 3 to 9 images
 |---|---|
 | `id` | Upstream PAD image ID on `pad.crc.nd.edu` |
 | `sample_id` | Physical card ID (PAD#, from the card's QR code) |
-| `sample_name` | Lowercase drug class (`amoxicillin`, `cellulose`, `ciprofloxacin`, `doxycycline`, `isoniazid`) |
+| `sample_name` | Lowercase drug class (`amoxicillin`, `ciprofloxacin`, `doxycycline`, `isoniazid`, `lactose`) |
 | `quantity` | API concentration as integer percent (0, 10, ..., 100) |
 | `camera_type_1` | Raw upstream camera string |
 | `url` | Full HTTPS URL to the processed (rectified) PNG on the PAD server |
@@ -75,6 +75,10 @@ Cameras: `Google Pixel 3a` 1174, `iPad` 1152 images. Each card has 3 to 9 images
 ### Labels
 
 `sample_name` and `quantity` are the project's curated labels, carried in its split definition file. **They do not come from the PAD database.** In the database (project "NIR Antibiotics") the capture app's fields are wrong for many of these images: `sample_name` differs from the curated label on 124 of 2326 images and `quantity` on 2095 (the app stores 100 by default). The two `upstream_*` columns record the database values so the difference is traceable. Do not rebuild labels from the PAD API.
+
+### Naming of the 0% class
+
+The 0% control is pure lactose. Earlier entries (`FHI360_Subset_PADFusion_v2.0`, `v3.0`), the first release of this entry (2026-12-05) and the project's own files and model outputs call this class `cellulose` / `Cellulose`. That name is wrong; the cards are the same 5 lactose cards (27 images). The drug-identification model's output class `Cellulose` therefore means lactose.
 
 ### Why "drop9"
 
@@ -100,9 +104,9 @@ Unlike v2.0 and v3.0, which carry five concentration buckets (0, 20, 50, 80, 100
 
 ## Reference results
 
-Both models: ResNet50 (ImageNet weights, preprocessing inside the model), input = processed image cropped to (71, 359)-(707, 849) and resized to 454 x 454, no augmentation, 40 epochs, one seed, trained on `dev`, Cellulose images repeated x9 in training. The concentration model uses a global-average-pooling head and Adam at 1e-5. Reported on `test` (475 images, 81 cards).
+Both models: ResNet50 (ImageNet weights, preprocessing inside the model), input = processed image cropped to (71, 359)-(707, 849) and resized to 454 x 454, no augmentation, 40 epochs, one seed, trained on `dev`, lactose (0%) images repeated x9 in training. The concentration model uses a global-average-pooling head and Adam at 1e-5. Reported on `test` (475 images, 81 cards).
 
-**Drug identification** (5 classes): 475 of 475 test images and 81 of 81 cards (majority vote) correct.
+**Drug identification** (5 classes; the model's class `Cellulose` is scored as `lactose`): 475 of 475 test images and 81 of 81 cards (majority vote) correct.
 
 **Concentration** (11-class softmax; the estimate is the probability-weighted mean of the levels, never clipped): image MAE 11.70 percentage points, card-mean MAE 10.04, exact level 0.322, within one level 0.634. Per nominal level, images:
 
