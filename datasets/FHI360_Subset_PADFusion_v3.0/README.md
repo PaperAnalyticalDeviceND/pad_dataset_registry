@@ -1,6 +1,6 @@
 # `FHI360_Subset_PADFusion` Dataset — v3.0 (leak-free, card-grouped)
 
-> **Correction (2026-12-05).** The class labelled `cellulose` in this entry is **lactose**. The 0% control cards (27 images, 5 cards) are pure lactose, which is also the diluent of every mixture. The label in the metadata files of this version is left as published; `FHI360_Subset_PADFusion_v4.0` carries the same images under the correct name `lactose`.
+> **Correction (2026-12-05).** The class labelled `cellulose` in this entry is **lactose**. The 0% control cards (27 images, 5 cards) are pure lactose, which is also the diluent of every mixture. The label in the metadata files of this version is left as published; `NIRAntibiotics_PADFusion_v4.0` carries the same images under the correct name `lactose`.
 
 A 503-image subset of the FHI360 2020-2022 PAD card corpus (85 unique physical
 cards), the CNN/NIR training data for the

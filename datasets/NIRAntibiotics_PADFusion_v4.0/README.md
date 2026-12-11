@@ -1,4 +1,6 @@
-# `FHI360_Subset_PADFusion_v4.0` Dataset
+# `NIRAntibiotics_PADFusion_v4.0` Dataset
+
+> **Renamed (2026-12-11).** This entry was first published (2026-12-05) as `FHI360_Subset_PADFusion_v4.0`. The old name was misleading: the set contains no FHI 360 data. All cards were made in the Lieberman Lab and are held in the PAD server project "NIR Antibiotics". Only the name changed; the files, labels, split and md5 hashes are identical. The earlier entries `FHI360_Subset_PADFusion_v2.0` and `v3.0` keep their published names.
 
 The expanded-card successor to `FHI360_Subset_PADFusion_v3.0`: 2326 PAD card images of 393 physical cards, four antibiotic APIs at eleven concentration levels (0 to 100% in steps of 10) plus a lactose 0% control, with a fixed card-grouped two-way split. It is the training and test set of the current drug-identification and concentration CNNs of the [`PaperAnalyticalDeviceND/model_fusion`](https://github.com/PaperAnalyticalDeviceND/model_fusion) project, where it is called the "drop9" set.
 
